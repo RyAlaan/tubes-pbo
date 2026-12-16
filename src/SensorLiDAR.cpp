@@ -1,22 +1,25 @@
 #include "SensorLiDAR.h"
 
-SensorLiDAR::SensorLiDAR(std::string id, double jangkauan, double ambang, double resolusiSudut)
-    : SensorJarak(std::move(id), jangkauan, ambang),
-      resolusiSudut_(resolusiSudut),
-      jumlahPindai_(0) {}
+SensorLiDAR::SensorLiDAR(double distance, double treshold,
+                         double angularResolution)
+    : Sensor("LiDAR", distance, treshold),
+      angularResolution(angularResolution),
+      totalScan(0) {}
 
 SensorLiDAR::~SensorLiDAR() {}
 
-void SensorLiDAR::perbarui(const PetaGrid2D& peta, int x, int y, int dx, int dy) {
-    SensorJarak::perbarui(peta, x, y, dx, dy);
-    ++jumlahPindai_;
+void SensorLiDAR::update(const GridMap &map, int x, int y, int dx, int dy) {
+    Sensor::update(map, x, y, dx, dy);
+    ++totalScan;
 }
 
-double SensorLiDAR::deteksiJarak() const { return jarakTerakhir_; }
+double SensorLiDAR::distanceDetector() const {
+    return static_cast<double>(lastDistance);
+}
+
+double SensorLiDAR::distanceDetecor() const { return distanceDetector(); }
 
 // LiDAR mengabaikan pembacaan maksimum (tidak ada pantulan) sebagai rintangan.
-bool SensorLiDAR::statusRintangan() const {
-    return jarakTerakhir_ < jangkauan_ && jarakTerakhir_ <= ambang_;
+bool SensorLiDAR::obstacleStatus() const {
+    return lastDistance < maximumReach && lastDistance <= treshold;
 }
-
-std::string SensorLiDAR::getTipe() const { return "LiDAR"; }

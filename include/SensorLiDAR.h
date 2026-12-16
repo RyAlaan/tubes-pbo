@@ -1,19 +1,28 @@
-#pragma once
-#include "SensorJarak.h"
+#ifndef SENSOR_LIDAR_H
+#define SENSOR_LIDAR_H
 
-class SensorLiDAR : public SensorJarak {
+#include "GridMap.h"
+#include "Sensor.h"
+#include <string>
+
+using namespace std;
+
+class SensorLiDAR : public Sensor {
 private:
-    double resolusiSudut_;  // derajat
-    int jumlahPindai_;
+  double angularResolution; // derajat
+  int totalScan;
 
 public:
-    SensorLiDAR(std::string id, double jangkauan = 8.0, double ambang = 3.0,
-                double resolusiSudut = 0.25);
-    ~SensorLiDAR() override;
+  SensorLiDAR(double distance = 8.0, double treshold = 3.0,
+              double angularResolution = 0.25);
+  ~SensorLiDAR() override;
 
-    void perbarui(const PetaGrid2D& peta, int x, int y, int dx, int dy) override;
-    double deteksiJarak() const override;
-    bool statusRintangan() const override;
-    std::string getTipe() const override;
-    int getJumlahPindai() const { return jumlahPindai_; }
+  void update(const GridMap &map, int x, int y, int dx, int dy) override;
+  double distanceDetecor() const override;
+  double distanceDetector() const override;
+  bool obstacleStatus() const override;
+  int getTotalScan() const { return totalScan; }
+  double getAngularResolution() const { return angularResolution; }
 };
+
+#endif
