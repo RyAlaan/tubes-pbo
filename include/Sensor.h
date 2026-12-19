@@ -3,6 +3,14 @@
 
 #include "GridMap.h"
 #include <string>
+#include <vector>
+
+// Satu blok yang terdeteksi sensor beserta koordinat dan jaraknya (dalam sel).
+struct HasilDeteksi {
+  int x;
+  int y;
+  int jarak;
+};
 
 class Sensor {
 protected:
@@ -10,6 +18,7 @@ protected:
   int maximumReach;
   int treshold;
   int lastDistance;
+  vector<HasilDeteksi> deteksi;
 
   double pindaiGaris(const GridMap &map, int x, int y, int dx, int dy) const;
 
@@ -22,6 +31,7 @@ public:
   virtual double distanceDetector() const = 0;
   virtual bool obstacleStatus() const = 0;
   const string &getId() const { return id; }
+  const vector<HasilDeteksi> &getDeteksi() const { return deteksi; }
 };
 
 #endif

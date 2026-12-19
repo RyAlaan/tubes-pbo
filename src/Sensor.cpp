@@ -27,5 +27,10 @@ double Sensor::pindaiGaris(const GridMap &map, int x, int y, int dx,
 }
 
 void Sensor::update(const GridMap &map, int x, int y, int dx, int dy) {
+    deteksi.clear();
     lastDistance = static_cast<int>(pindaiGaris(map, x, y, dx, dy));
+    if (lastDistance < maximumReach && lastDistance <= treshold) {
+        deteksi.push_back(
+            {x + dx * lastDistance, y + dy * lastDistance, lastDistance});
+    }
 }

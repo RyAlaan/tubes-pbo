@@ -1,5 +1,3 @@
 build/
-web/index.html
-web/index.js
-web/index.wasm
-web/index.data
+web/amr.js
+web/*.wasm

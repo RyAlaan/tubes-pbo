@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="data:,">
+    <title>Simulasi Robot Otonom — C++ WebAssembly</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Simulasi Robot Otonom (AMR)</h1>
+        <p class="sub">C++ &rarr; WebAssembly &middot; GridMap &middot; PathPlanning BFS &middot; Sensor LiDAR &amp; Ultrasonik</p>
+    </header>
+
+    <main>
+        <section class="stage">
+            <canvas id="peta" aria-label="Peta grid simulasi robot"></canvas>
+            <div class="legend">
+                <span><i class="dot" style="background:#38bdf8"></i>Robot</span>
+                <span><i class="dot" style="background:#22c55e"></i>Tujuan</span>
+                <span><i class="dot" style="background:#ef4444"></i>Rintangan diketahui</span>
+                <span><i class="dot" style="background:#a78bfa"></i>Rintangan tersembunyi</span>
+                <span><i class="dot" style="background:#fbbf24"></i>Rencana jalur</span>
+                <span><i class="dot" style="background:#22d3ee"></i>Jejak</span>
+            </div>
+        </section>
+
+        <aside class="panel">
+            <div class="row">
+                <label for="baterai">Baterai awal <output id="bateraiOut">100%</output></label>
+                <input id="baterai" type="range" min="10" max="100" step="1" value="100">
+            </div>
+
+            <div class="row">
+                <label>Mode klik peta</label>
+                <div class="segmented" id="mode">
+                    <button type="button" data-mode="hidden" class="active">Tersembunyi</button>
+                    <button type="button" data-mode="known">Diketahui</button>
+                    <button type="button" data-mode="tujuan">Tujuan</button>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="run" class="primary" disabled>Jalankan</button>
+                <button id="play" disabled>Putar</button>
+                <button id="step" disabled>Langkah</button>
+                <button id="reset">Reset</button>
+                <button id="demo">Muat demo</button>
+            </div>
+
+            <div class="row">
+                <label for="speed">Kecepatan animasi <output id="speedOut">4 fps</output></label>
+                <input id="speed" type="range" min="1" max="20" value="4">
+            </div>
+
+            <label class="check">
+                <input id="showHidden" type="checkbox" checked>
+                Tampilkan rintangan tersembunyi
+            </label>
+
+            <div class="status">
+                <div class="battery">
+                    <div id="batteryFill"></div>
+                    <span id="batteryText">100%</span>
+                </div>
+                <p id="statusText">Memuat WebAssembly&hellip;</p>
+                <div id="log" class="log"></div>
+            </div>
+
+            <p class="hint">
+                Klik sel untuk menambah/menghapus. Skenario demo sudah dimuat.
+                Robot selalu mulai di (0,0); spasi = putar/jeda, panah kanan = satu langkah.
+            </p>
+        </aside>
+    </main>
+
+    <script src="amr.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
